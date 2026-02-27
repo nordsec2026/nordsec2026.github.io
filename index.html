@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NordSec 2026 - 31st Nordic Conference on Secure IT Systems</title>
+    <!-- Google Fonts fallback for local development -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Font faces */
+        @font-face {
+            font-family: 'Blatant';
+            src: url('fonts/Blatant.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Blatant';
+            src: url('fonts/Blatant-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        /* Open Sans loaded via Google Fonts link tag above */
+
+        :root {
+            --color-primary: rgb(55, 160, 203);
+            --color-primary-dark: rgb(40, 120, 160);
+            --color-bg: #f8f7f4;
+            --color-bg-cream: #fdfcf9;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-blue-tint: rgb(58 187 255 / 45%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Hero Section - Parallax, not full screen */
+        .hero {
+            position: relative;
+            height: 55vh;
+            min-height: 400px;
+            max-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 170%;
+            z-index: 1;
+            will-change: transform;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Blue tint overlay only */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-blue-tint);
+            z-index: 2;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Graphic Wrapper - Multiple layered SVGs with parallax */
+        .graphic-wrapper {
+            position: relative;
+            width: 90vw;
+            max-width: 900px;
+            height: 220px;
+            margin-bottom: 1.5rem;
+        }
+
+        .graphic-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        .graphic-layer svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Filled (solid) text - on top */
+        .graphic-filled {
+            z-index: 20;
+        }
+
+        .graphic-filled svg text {
+            fill: white;
+            font-family: 'Blatant', sans-serif;
+            font-size: 110px;
+            font-weight: 700;
+        }
+
+        .graphic-filled svg .year-text {
+            font-size: 70px;
+        }
+
+        /* Outline layers - stacked behind (hollow/stroke only) - SAME SIZE AS FILLED */
+        .graphic-outline {
+            z-index: 10;
+        }
+
+        .graphic-outline svg text {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.4);
+            stroke-width: 1.2;
+            font-family: 'Blatant', sans-serif;
+            font-size: 110px;
+            font-weight: 700;
+        }
+
+        .graphic-outline svg .year-text {
+            font-size: 70px;
+        }
+
+        /* Different opacity for depth - MORE VISIBLE, closer layers more visible */
+        .graphic-outline:nth-child(1) svg text { stroke: rgba(255, 255, 255, 0.50); stroke-width: 1.4; }
+        .graphic-outline:nth-child(2) svg text { stroke: rgba(255, 255, 255, 0.45); stroke-width: 1.3; }
+        .graphic-outline:nth-child(3) svg text { stroke: rgba(255, 255, 255, 0.40); stroke-width: 1.2; }
+        .graphic-outline:nth-child(4) svg text { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.1; }
+        .graphic-outline:nth-child(5) svg text { stroke: rgba(255, 255, 255, 0.30); stroke-width: 1.0; }
+        .graphic-outline:nth-child(6) svg text { stroke: rgba(255, 255, 255, 0.25); stroke-width: 0.9; }
+        .graphic-outline:nth-child(7) svg text { stroke: rgba(255, 255, 255, 0.20); stroke-width: 0.8; }
+        .graphic-outline:nth-child(8) svg text { stroke: rgba(255, 255, 255, 0.15); stroke-width: 0.7; }
+        .graphic-outline:nth-child(9) svg text { stroke: rgba(255, 255, 255, 0.12); stroke-width: 0.6; }
+        .graphic-outline:nth-child(10) svg text { stroke: rgba(255, 255, 255, 0.08); stroke-width: 0.5; }
+
+        /* Hero text elements */
+        .hero-subtitle {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.3rem;
+            color: white;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-location {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            gap: 2rem;
+        }
+
+        /* Left Sidebar Menu */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-nav {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--color-primary);
+            border-left-color: var(--color-primary);
+            background: rgba(55, 160, 203, 0.05);
+        }
+
+        .sidebar-nav a.active {
+            color: white;
+            background: var(--color-primary);
+            border-left-color: var(--color-primary-dark);
+        }
+
+        .sidebar-nav .separator {
+            height: 1px;
+            background: #ddd;
+            margin: 0.75rem 0;
+        }
+
+        .nav-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-icon svg {
+            width: 8px;
+            height: 8px;
+            fill: var(--color-primary);
+            transition: fill 0.2s ease, transform 0.2s ease;
+        }
+
+        .sidebar-nav a:hover .nav-icon svg {
+            transform: scale(1.2);
+        }
+
+        .sidebar-nav a.active .nav-icon svg {
+            fill: white;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .content h1 {
+            color: var(--color-primary);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .content h2 {
+            color: var(--color-text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content p {
+            margin-bottom: 1rem;
+            color: var(--color-text-light);
+        }
+
+        .content p strong {
+            color: var(--color-text);
+        }
+
+        .content a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .content a:hover {
+            text-decoration: underline;
+        }
+
+        /* CTA Button */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            background: transparent;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Updates list */
+        .updates-list {
+            list-style: disc;
+            padding-left: 1.5rem;
+            color: var(--color-text-light);
+        }
+
+        .updates-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .updates-list a {
+            color: var(--color-primary);
+        }
+
+        /* Page sections - hidden by default */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-container {
+                padding: 1rem 0.5rem;
+                gap: 1rem;
+            }
+
+            .sidebar {
+                width: 180px;
+            }
+
+            .sidebar-nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.5rem;
+            }
+
+            .nav-icon {
+                width: 12px;
+                height: 12px;
+                margin-right: 0.4rem;
+            }
+
+            .nav-icon svg {
+                width: 6px;
+                height: 6px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 1rem 0.5rem;
+                gap: 0.75rem;
+            }
+
+            .sidebar {
+                width: 140px;
+            }
+
+            .sidebar-nav a {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.4rem;
+            }
+
+            .content h1 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .graphic-wrapper {
+                height: 160px;
+            }
+
+            .graphic-filled svg text {
+                font-size: 70px;
+            }
+
+            .graphic-filled svg .year-text {
+                font-size: 45px;
+            }
+
+            .graphic-outline svg text {
+                font-size: 65px;
+            }
+
+            .graphic-outline svg .year-text {
+                font-size: 40px;
+            }
+        }
+
+        /* MARQUEE COMMENTED OUT
+        .marquee-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .marquee-row {
+            position: absolute;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .marquee-row.top {
+            top: 8%;
+        }
+
+        .marquee-row.bottom {
+            bottom: 8%;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee-scroll 30s linear infinite;
+        }
+
+        .marquee-row.bottom .marquee-track {
+            animation: marquee-scroll-reverse 35s linear infinite;
+        }
+
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes marquee-scroll-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .marquee-text {
+            font-family: 'Blatant', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            padding: 0 3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        */
+    </style>
+</head>
+<body>
+    <!-- Reusable SVG Icons -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <!-- Nordic-inspired diamond bullet -->
+        <symbol id="icon-bullet" viewBox="0 0 10 10">
+            <polygon points="5,0 10,5 5,10 0,5" />
+        </symbol>
+        <!-- Shield icon (security theme alternative) -->
+        <symbol id="icon-shield" viewBox="0 0 12 14">
+            <path d="M6 0L0 2.5V6.5C0 10.1 2.6 13.4 6 14C9.4 13.4 12 10.1 12 6.5V2.5L6 0Z" />
+        </symbol>
+    </svg>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <!-- Background Image with Parallax -->
+        <div class="hero-background" id="heroBackground">
+            <img src="images/aarhus.jpg" alt="Aarhus, Denmark">
+        </div>
+
+        <!-- Blue Tint Overlay -->
+        <div class="hero-overlay"></div>
+
+        <!-- MARQUEE COMMENTED OUT
+        <div class="marquee-section">
+            <div class="marquee-row top">
+                <div class="marquee-track">
+                    <span class="marquee-text">NordSec 2026</span>
+                    ...
+                </div>
+            </div>
+        </div>
+        -->
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <!-- Graphic Wrapper with Parallax Layers -->
+            <div class="graphic-wrapper" id="graphicWrapper">
+                <!-- Outline layers (will be moved by mouse) -->
+                <div class="graphic-layer graphic-outline" data-speed="1">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="2">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="3">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="4">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="5">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="6">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="7">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="8">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="9">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+                <div class="graphic-layer graphic-outline" data-speed="10">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+
+                <!-- Filled layer (on top, doesn't move) -->
+                <div class="graphic-layer graphic-filled">
+                    <svg viewBox="0 0 700 180">
+                        <text x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">NordSec</text>
+                        <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="year-text">2026</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Subtitle & Location -->
+            <p class="hero-subtitle">The 31st Nordic Conference on Secure IT Systems</p>
+            <p class="hero-location">Aarhus, Denmark</p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active" data-page="home"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Home</a></li>
+                    <!-- Hidden until ready -->
+                    <li style="display:none"><a href="#" data-page="accepted-papers"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Accepted papers</a></li>
+                    <li style="display:none"><a href="#" data-page="program"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Program</a></li>
+                    <li style="display:none"><a href="#" data-page="keynotes"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Keynotes</a></li>
+                    <li style="display:none"><a href="#" data-page="registration"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Registration</a></li>
+                    <li class="separator"></li>
+                    <li><a href="#" data-page="important-dates"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Important dates</a></li>
+                    <li><a href="#" data-page="call-for-papers"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Call for papers</a></li>
+                    <li><a href="#" data-page="submission-guidelines"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Submission guidelines</a></li>
+                    <!-- Hidden until ready -->
+                    <li style="display:none"><a href="#" data-page="committees"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Committees</a></li>
+                    <li class="separator"></li>
+                    <li><a href="#" data-page="venue"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Conference venue</a></li>
+                    <li><a href="#" data-page="travel"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Travel</a></li>
+                    <li><a href="#" data-page="accommodation"><span class="nav-icon"><svg><use href="#icon-bullet"/></svg></span>Accommodation</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Home Page -->
+            <section id="home" class="page-section active">
+                <h1>Welcome to the 31st Nordic Conference on Secure IT Systems (NordSec)</h1>
+
+                <p><strong>Aarhus University will host NordSec 2026 on November 11-12, 2026 in Aarhus, Denmark.</strong></p>
+
+                <p>NordSec is an <a href="#">annual research conference series</a> that has been running since 1996. The NordSec conferences cover a wide range of topics related to IT security. The events bring together security researchers from the Nordic countries, Northern Europe, and beyond. In addition to being a venue for academic publishing, NordSec is an important meeting place for university faculty, students, and industry researchers and experts from the region.</p>
+
+                <p>NordSec addresses a broad range of topics within IT security, bringing together computer security researchers and encouraging interaction between academia and industry.</p>
+
+                <a href="cfp.pdf" class="btn">Download CFP</a>
+
+                <h2>Updates</h2>
+                <ul class="updates-list">
+                    <li>2026-01-15: Website launched</li>
+                    <li>2026-01-10: <a href="#">Call for papers</a> announced</li>
+                </ul>
+            </section>
+
+            <!-- Accepted Papers Page -->
+            <section id="accepted-papers" class="page-section">
+                <h1>Accepted Papers</h1>
+                <p><strong>The list of accepted papers will be published after the notification date.</strong></p>
+
+                <h2>Research Track</h2>
+                <p>Papers accepted to the research track will appear here.</p>
+
+                <h2>Short Papers</h2>
+                <p>Short papers and work-in-progress submissions will be listed in this section.</p>
+            </section>
+
+            <!-- Program Page -->
+            <section id="program" class="page-section">
+                <h1>Conference Program</h1>
+                <p><strong>The detailed program will be announced closer to the conference date.</strong></p>
+
+                <h2>Day 1 - November 11, 2026</h2>
+                <p>Registration, opening ceremony, and keynote sessions.</p>
+
+                <h2>Day 2 - November 12, 2026</h2>
+                <p>Technical sessions and closing ceremony.</p>
+            </section>
+
+            <!-- Keynotes Page -->
+            <section id="keynotes" class="page-section">
+                <h1>Keynote Speakers</h1>
+                <p><strong>We are pleased to announce our distinguished keynote speakers.</strong></p>
+
+                <h2>Keynote 1</h2>
+                <p>Speaker and topic to be announced.</p>
+
+                <h2>Keynote 2</h2>
+                <p>Speaker and topic to be announced.</p>
+            </section>
+
+            <!-- Registration Page -->
+            <section id="registration" class="page-section">
+                <h1>Registration</h1>
+                <p><strong>Registration will open in Summer 2026.</strong></p>
+
+                <h2>Registration Fees</h2>
+                <ul class="updates-list">
+                    <li>Early Bird (until October 1): TBD</li>
+                    <li>Regular (until November 1): TBD</li>
+                    <li>Late/On-site: TBD</li>
+                    <li>Student rates available</li>
+                </ul>
+
+                <h2>What's Included</h2>
+                <p>Conference attendance, proceedings, lunches, coffee breaks, and conference dinner.</p>
+            </section>
+
+            <!-- Important Dates Page -->
+            <section id="important-dates" class="page-section">
+                <h1>Important Dates</h1>
+
+                <h2>Paper Submission</h2>
+                <ul class="updates-list">
+                    <li>Submission of manuscripts: August 17, 2026</li>
+                    <li>Notification of acceptance: September 19, 2026</li>
+                    <li>Camera-ready version due: September 30, 2026</li>
+                </ul>
+
+                <h2>Conference</h2>
+                <ul class="updates-list">
+                    <li>Conference dates: November 11-12, 2026</li>
+                </ul>
+            </section>
+
+            <!-- Call for Papers Page -->
+            <section id="call-for-papers" class="page-section">
+                <h1>Call for Papers</h1>
+                <p><strong>NordSec 2026 invites submissions on all aspects of IT security.</strong></p>
+
+                <p>NordSec 2026 places a special emphasis on <strong>Security and Privacy of Agentic AI and Human-AI Systems</strong>, addressing the security, privacy, and trustworthiness challenges that arise as these systems transition from passive tools to autonomous agents capable of planning, tool use, and persistent interaction.</p>
+
+                <h2>Topics of Interest</h2>
+                <ul class="updates-list">
+                    <li>Applied cryptography</li>
+                    <li>Artificial intelligence and machine learning for cybersecurity and privacy</li>
+                    <li>Blockchains</li>
+                    <li>Cloud security</li>
+                    <li>Confidential computing</li>
+                    <li>Cognitive security, disinformation, and AI-enabled manipulation</li>
+                    <li>Cryptanalysis and cryptographic protocols</li>
+                    <li>Cybercrime, warfare, and forensics</li>
+                    <li>Economic, legal, and social aspects of security and privacy</li>
+                    <li>Formal analysis</li>
+                    <li>Hardware and smart card security</li>
+                    <li>Identity and access management</li>
+                    <li>Information flow security</li>
+                    <li>Intrusion detection and mitigation</li>
+                    <li>Language-based security</li>
+                    <li>Mobile, embedded, and Internet of Things security and privacy</li>
+                    <li>Operating system security</li>
+                    <li>Post-quantum cryptography</li>
+                    <li>Privacy-enhancing technologies</li>
+                    <li>Security and privacy engineering</li>
+                    <li>Security and privacy for artificial intelligence and machine learning</li>
+                    <li>Security and privacy of agentic AI and multi-agent systems</li>
+                    <li>Security and privacy of human-AI interaction and decision-support systems</li>
+                    <li>Security certification and standardisation</li>
+                    <li>Security education and training</li>
+                    <li>Security management and audit</li>
+                    <li>Security and privacy metrics</li>
+                    <li>Security and privacy protocols</li>
+                    <li>Social engineering, phishing, and AI-driven attacks</li>
+                    <li>Software security, malware, and supply chain security</li>
+                    <li>Threat modelling and threat intelligence</li>
+                    <li>Trust, transparency, and accountability in AI systems</li>
+                    <li>Trust and identity management</li>
+                    <li>Usable security and privacy</li>
+                    <li>Vulnerability testing</li>
+                    <li>Web application security</li>
+                </ul>
+
+                <a href="cfp.pdf" class="btn">Download CFP (PDF)</a>
+            </section>
+
+            <!-- Submission Guidelines Page -->
+            <section id="submission-guidelines" class="page-section">
+                <h1>Submission Guidelines</h1>
+                <p><strong>Papers must be submitted via EasyChair.</strong></p>
+
+                <h2>Format</h2>
+                <p>Submissions must follow the LNCS format and should not exceed 16 pages (excluding references).</p>
+
+                <h2>Anonymization</h2>
+                <p>NordSec uses double-blind review. Submissions must be anonymized.</p>
+
+                <h2>Submission Link</h2>
+                <p>The EasyChair submission link will be available soon.</p>
+            </section>
+
+            <!-- Committees Page -->
+            <section id="committees" class="page-section">
+                <h1>Committees</h1>
+
+                <h2>General Chairs</h2>
+                <p>To be announced</p>
+
+                <h2>Program Chairs</h2>
+                <p>To be announced</p>
+
+                <h2>Program Committee</h2>
+                <p>The program committee will be announced soon.</p>
+
+                <h2>Organizing Committee</h2>
+                <p>Local arrangements by Aarhus University.</p>
+            </section>
+
+            <!-- Venue Page -->
+            <section id="venue" class="page-section">
+                <h1>Conference Venue</h1>
+                <p><strong>NordSec 2026 will be held at Aarhus University, Denmark.</strong></p>
+
+                <h2>Location</h2>
+                <p>The conference will take place at the main campus of Aarhus University, located in the heart of Aarhus.</p>
+
+                <h2>Facilities</h2>
+                <p>The venue offers modern conference facilities, including lecture halls, meeting rooms, and networking spaces.</p>
+            </section>
+
+            <!-- Travel Page -->
+            <section id="travel" class="page-section">
+                <h1>Travel Information</h1>
+                <p><strong>How to get to Aarhus, Denmark.</strong></p>
+
+                <h2>By Air</h2>
+                <p>Aarhus Airport (AAR) has connections to Copenhagen. Copenhagen Airport (CPH) is the main international hub with train connections to Aarhus.</p>
+
+                <h2>By Train</h2>
+                <p>Aarhus is well connected by train from Copenhagen (approximately 3 hours) and other Danish cities.</p>
+
+                <h2>Local Transport</h2>
+                <p>Aarhus has an efficient public transport system including buses and the Aarhus Letbane (light rail).</p>
+            </section>
+
+            <!-- Accommodation Page -->
+            <section id="accommodation" class="page-section">
+                <h1>Accommodation</h1>
+                <p><strong>Suggested hotels near the conference venue.</strong></p>
+
+                <h2>Hotels</h2>
+                <ul class="updates-list">
+                    <li>Hotel Royal - City center</li>
+                    <li>Scandic Aarhus City - Near the venue</li>
+                    <li>Comwell Aarhus - Conference hotel</li>
+                    <li>Cabinn Aarhus - Budget option</li>
+                </ul>
+
+                <p>More details and potential conference rates will be announced.</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Mouse-move parallax effect for the graphic layers
+        const graphicWrapper = document.getElementById('graphicWrapper');
+        const outlineLayers = document.querySelectorAll('.graphic-outline');
+        const heroBackground = document.getElementById('heroBackground');
+
+        // Get center of the wrapper
+        function getCenter() {
+            const rect = graphicWrapper.getBoundingClientRect();
+            return {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2
+            };
+        }
+
+        // Mouse move handler for text parallax
+        document.addEventListener('mousemove', (e) => {
+            const center = getCenter();
+
+            // Calculate offset from center (normalized -1 to 1)
+            const offsetX = (e.clientX - center.x) / (window.innerWidth / 2);
+            const offsetY = (e.clientY - center.y) / (window.innerHeight / 2);
+
+            // Apply transform to each layer based on its speed - MORE MOVEMENT & DISTANCE
+            outlineLayers.forEach((layer) => {
+                const speed = parseFloat(layer.dataset.speed);
+                const moveX = offsetX * speed * 15;  // Increased from 6 to 15
+                const moveY = offsetY * speed * 6;   // Increased from 2 to 6
+
+                layer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            });
+        });
+
+        // Reset on mouse leave
+        document.addEventListener('mouseleave', () => {
+            outlineLayers.forEach((layer) => {
+                layer.style.transform = 'translate3d(0, 0, 0)';
+            });
+        });
+
+        // Parallax scroll effect for hero background - moves image UP to reveal bottom
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const heroHeight = document.querySelector('.hero').offsetHeight;
+
+            // Extended parallax range - continues until hero is fully out of viewport
+            if (scrollY < heroHeight * 1.5) {
+                const parallaxOffset = scrollY * -0.5;
+                heroBackground.style.transform = `translateY(${parallaxOffset}px)`;
+            }
+        });
+
+        // Touch support for mobile
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const center = getCenter();
+
+            const offsetX = (touch.clientX - center.x) / (window.innerWidth / 2);
+            const offsetY = (touch.clientY - center.y) / (window.innerHeight / 2);
+
+            outlineLayers.forEach((layer) => {
+                const speed = parseFloat(layer.dataset.speed);
+                const moveX = offsetX * speed * 15;  // Match desktop movement
+                const moveY = offsetY * speed * 6;
+
+                layer.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
+            });
+        });
+
+        // Page navigation
+        const navLinks = document.querySelectorAll('.sidebar-nav a[data-page]');
+        const pageSections = document.querySelectorAll('.page-section');
+
+        function showPage(pageId) {
+            // Hide all pages
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Add active class to clicked link
+            const activeLink = document.querySelector(`a[data-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Scroll to top of content on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add click handlers to nav links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+
+                // Update URL hash without scrolling
+                history.pushState(null, '', `#${pageId}`);
+            });
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.slice(1) || 'home';
+            showPage(hash);
+        });
+
+        // Load page from URL hash on initial load
+        if (window.location.hash) {
+            const hash = window.location.hash.slice(1);
+            showPage(hash);
+        }
+    </script>
+</body>
+</html>
